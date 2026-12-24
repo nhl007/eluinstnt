@@ -163,3 +163,7 @@ backend/data/fima_projects/
 # Personal documents (repo is public)
 backend/data/freezoner_cv/
 backend/data/*_CV.docx
+
+# Python virtualenv
+.venv/
+venv/

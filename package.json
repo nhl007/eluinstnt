@@ -6,14 +6,17 @@
   "type": "module",
   "main": "electron/main.js",
   "scripts": {
-    "dev": "concurrently -n BE,FE,EL -c magenta,cyan,yellow \"yarn dev:backend\" \"vite\" \"wait-on http://localhost:5173 && wait-on http-get://127.0.0.1:8000/health && yarn node ./scripts/run-electron.mjs\"",
+    "dev": "concurrently -n BE,FE,EL -c magenta,cyan,yellow \"npm run dev:backend\" \"vite\" \"wait-on http://localhost:5173 && wait-on http-get://127.0.0.1:8000/health && node ./scripts/run-electron.mjs\"",
     "dev:backend": "cd backend && ../.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload --log-level info",
     "dev:frontend": "vite",
-    "dev:electron": "wait-on http://localhost:5173 && wait-on http-get://127.0.0.1:8000/health && yarn node ./scripts/run-electron.mjs",
-    "dev:win": "concurrently -k -n BE,FE,EL -c magenta,cyan,yellow \"yarn dev:backend:win\" \"vite\" \"yarn dev:electron\"",
+    "dev:electron": "wait-on http://localhost:5173 && wait-on http-get://127.0.0.1:8000/health && node ./scripts/run-electron.mjs",
+    "dev:win": "concurrently -k -n BE,FE,EL -c magenta,cyan,yellow \"npm run dev:backend:win\" \"vite\" \"npm run dev:electron\"",
     "dev:backend:win": "cd backend && PYTHONUTF8=1 ../.venv/Scripts/python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000 --log-level info",
     "build": "vite build && electron-builder",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:web": "vite build --base=/",
+    "preview:web": "vite preview --port 4173 --strictPort",
+    "start:web": "concurrently -k -n BE,WEB -c magenta,cyan \"npm run dev:backend\" \"npm run preview:web\""
   },
   "dependencies": {
     "axios": "^1.7.9",
@@ -52,6 +55,5 @@
       "electron/**/*",
       "backend/**/*"
     ]
-  },
-  "packageManager": "yarn@4.13.0+sha512.5c20ba010c99815433e5c8453112165e673f1c7948d8d2b267f4b5e52097538658388ebc9f9580656d9b75c5cc996f990f611f99304a2197d4c56d21eea370e7"
+  }
 }
